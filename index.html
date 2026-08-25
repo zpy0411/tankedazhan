@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>赛博坦克大战 · Cyber Battle City</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div class="zpy-sign">ZPY</div>
+    <button id="bgmBtn" class="bgm-btn" aria-label="音乐开关">♪</button>
+    <div class="touch-controls" id="touchControls">
+      <div class="dpad">
+        <button class="tbtn" data-dir="up">▲</button>
+        <button class="tbtn" data-dir="left">◀</button>
+        <button class="tbtn" data-dir="right">▶</button>
+        <button class="tbtn" data-dir="down">▼</button>
+      </div>
+      <button class="fire" id="fireBtn">发射</button>
+    </div>
+  </div>
+
+  <!-- 按依赖顺序加载的普通脚本（无需模块，双击即可运行） -->
+  <script src="js/config.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/entities/tank.js"></script>
+  <script src="js/entities/bullet.js"></script>
+  <script src="js/entities/player.js"></script>
+  <script src="js/entities/enemy.js"></script>
+  <script src="js/boss.js"></script>
+  <script src="js/powerup.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

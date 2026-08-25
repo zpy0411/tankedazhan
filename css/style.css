@@ -1,0 +1,237 @@
+:root {
+  --bg-top: #1a1038;
+  --bg-mid: #0d1126;
+  --bg-bottom: #160b2e;
+  --cyan: #00f0ff;
+  --magenta: #ff00e6;
+  --purple: #8a2be2;
+  --green: #00ff9d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--cyan);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 深蓝紫渐变背景，非纯黑、有层次 */
+body {
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+}
+
+/* 霓虹网格背景：低透明度、两层叠加制造视差层次 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,240,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,0.07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  z-index: 0;
+  pointer-events: none;
+  animation: gridShift 14s linear infinite;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(138,43,226,0.18), transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(0,240,255,0.12), transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes gridShift {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 42px 42px, 42px 42px; }
+}
+
+/* 扫描线 */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.16) 3px,
+    rgba(0,0,0,0) 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* 渐晕 */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.7) 100%);
+}
+
+/* 舞台：自适应居中 */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+canvas#game {
+  display: block;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+  border: 2px solid rgba(0,240,255,0.5);
+  box-shadow:
+    0 0 20px rgba(0,240,255,0.35),
+    0 0 60px rgba(138,43,226,0.35),
+    inset 0 0 30px rgba(0,0,0,0.5);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #1a1038 0%, #0d1126 55%, #160b2e 100%);
+  touch-action: none;
+}
+
+/* —— ZPY 霓虹灯牌 —— */
+.zpy-sign {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  z-index: 5;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 10px var(--cyan),
+    0 0 20px var(--cyan),
+    0 0 36px var(--purple);
+  pointer-events: none;
+  animation: neonFlicker 4s infinite;
+}
+
+@keyframes neonFlicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.6; }
+  94% { opacity: 1; }
+  96% { opacity: 0.75; }
+  97% { opacity: 1; }
+}
+
+/* —— 音乐开关按钮 —— */
+.bgm-btn {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: var(--cyan);
+  background: rgba(0,240,255,0.08);
+  border: 2px solid rgba(0,240,255,0.6);
+  box-shadow: 0 0 12px rgba(0,240,255,0.4);
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bgm-btn:active { background: rgba(0,240,255,0.3); }
+.bgm-btn.muted {
+  color: #666;
+  border-color: #666;
+  box-shadow: none;
+  text-decoration: line-through;
+}
+
+/* —— 触控操作（移动端）—— */
+.touch-controls {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  display: none;
+}
+.touch-controls .dpad {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: grid;
+  grid-template-columns: 64px 64px 64px;
+  grid-template-rows: 64px 64px;
+  gap: 4px;
+}
+.tbtn {
+  width: 64px;
+  height: 64px;
+  font-size: 20px;
+  background: rgba(0,240,255,0.10);
+  border: 2px solid rgba(0,240,255,0.55);
+  color: var(--cyan);
+  border-radius: 50%;
+  pointer-events: auto;
+  box-shadow: 0 0 14px rgba(0,240,255,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tbtn:active {
+  background: rgba(0,240,255,0.38);
+  transform: scale(0.92);
+  box-shadow: 0 0 22px rgba(0,240,255,0.7);
+}
+.tbtn[data-dir="up"]    { grid-column: 2; grid-row: 1; }
+.tbtn[data-dir="left"]  { grid-column: 1; grid-row: 2; }
+.tbtn[data-dir="down"]  { grid-column: 2; grid-row: 2; }
+.tbtn[data-dir="right"] { grid-column: 3; grid-row: 2; }
+
+.fire {
+  position: absolute;
+  right: 26px;
+  bottom: 28px;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  font-size: 16px;
+  background: rgba(255,0,230,0.12);
+  border: 2px solid rgba(255,0,230,0.65);
+  color: var(--magenta);
+  pointer-events: auto;
+  box-shadow: 0 0 18px rgba(255,0,230,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fire:active {
+  background: rgba(255,0,230,0.4);
+  transform: scale(0.92);
+  box-shadow: 0 0 26px rgba(255,0,230,0.8);
+}
+
+/* 触屏设备显示虚拟按键 */
+@media (pointer: coarse) {
+  .touch-controls { display: block; }
+  .zpy-sign { font-size: 20px; top: 8px; left: 10px; letter-spacing: 2px; }
+  .bgm-btn { top: 8px; right: 10px; width: 36px; height: 36px; }
+}
